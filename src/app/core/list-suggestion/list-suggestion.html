@@ -1,0 +1,44 @@
+<div class="suggestions-container">
+  <h1>Suggestions List</h1>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search for a suggestion" class="search-input">
+  </div>
+
+<div class="suggestions-list">
+  <div class="suggestion-card" *ngFor="let suggestion of suggestions">
+
+    <h3 class="suggestion-title">{{ suggestion.title }}</h3>
+
+    <div class="suggestion-meta">
+      <span class="suggestion-category">{{ suggestion.category }}</span>
+      <span class="suggestion-date">{{ suggestion.date | date }}</span>
+    </div>
+
+    <p class="suggestion-description">{{ suggestion.description }}</p>
+
+    <div class="suggestion-status">
+      <span class="status-badge"
+        [ngClass]="{
+          'status-en-attente': suggestion.status === 'en_attente',
+          'status-acceptee': suggestion.status === 'acceptee',
+          'status-refusee': suggestion.status === 'refusee'
+        }">
+        {{ getStatusLabel(suggestion.status) }}
+      </span>
+    </div>
+
+    <div class="action-buttons">
+      <button class="like-button"><span>👍</span> Like</button>
+      <div class="like-count">👍 {{ suggestion.nbLikes }}</div>
+      <button class="favorite-button"><span>⭐</span></button>
+    </div>
+
+  </div>
+</div>
+
+
+  <div class="no-results">
+    <p>Aucune suggestion trouvée.</p>
+  </div>
+</div>
